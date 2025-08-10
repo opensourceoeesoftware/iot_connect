@@ -1,0 +1,5 @@
+requests==2.31.0
+pymodbus
+Django
+psycopg2-binary
+redis

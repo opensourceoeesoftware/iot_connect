@@ -1,0 +1,136 @@
+{% extends "layouts/base.html" %}
+{% load static%}
+{% block title %} Camera-calibration | Debug {% endblock %} 
+
+<!-- Element injected in the BODY element -->
+{% block body_class %} {% endblock body_class %} 
+
+<!-- Specific Page CSS goes HERE  -->
+{% block stylesheets %}
+
+  <!-- Google Font: Source Sans Pro -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="/static/assets/plugins/fontawesome-free/css/all.min.css">
+  <!-- jsGrid -->
+  <link rel="stylesheet" href="/static/assets/plugins/jsgrid/jsgrid.min.css">
+  <link rel="stylesheet" href="/static/assets/plugins/jsgrid/jsgrid-theme.min.css">
+  <!-- Theme style -->
+  <link rel="stylesheet" href="/static/assets/css/adminlte.min.css">
+
+{% endblock stylesheets %}
+
+{% block content %}
+
+  <!-- Content Wrapper. Contains page content -->
+  <div class="content-wrapper">
+    <!-- Content Header (Page header) -->
+    <section class="content-header">
+      <div class="container-fluid">
+        <div class="row mb-2">
+          <div class="col-sm-6">
+            <h1>Update</h1>
+          </div>
+          <div class="col-sm-6">
+            <ol class="breadcrumb float-sm-right">
+              <li class="breadcrumb-item"><a href="/">Home</a></li>
+              <li class="breadcrumb-item">Update</li>
+            </ol>
+          </div>
+        </div>
+      </div><!-- /.container-fluid -->
+    </section>
+
+    <!-- Main content -->
+    <section class="content">
+      <div class="row d-flex justify-content-center">
+        <div class="col-sm-8">
+
+          <div class="card">
+            
+
+            <div class="card-header">
+              <h3 class="card-title">Update</h3>
+            <div class="card-tools" id="loading">
+              
+		<div class="btn-group">
+              <button type="button" class="btn btn-tool" >
+		 <i class="fas fa-2x fa-sync fa-spin d-none" id="spinning"></i>              
+              </button>
+            
+            </div>
+            </div> 
+            </div>
+            <!-- /.card-header -->
+          
+            <div class="card-body">
+
+              <div class="row">
+                
+                <div class="col-12" id="results_row">
+                  <div class="row">
+                    <div class="col-12" >
+                      <div class="form-group">
+                        <label for="r1">Enter access code</label>
+                        <input type="text" id="token_value" class="form-control">
+                        <small id="emailHelp" class="form-text text-muted">To get your access code, please contact info@opensourceoeesoftware.com</small>
+                      </div>
+                     </div>
+                   <div class="col-md-12">
+        <div class="card p-2">
+            <div class="card-header">
+                <h5 class="card-title mr-2" >Update status:</h5>
+                <h5 class="card-title" id="event_name">Not started</h5>
+            </div>
+            <div class="card-body">
+                <div class="progress-group">
+                    <div id="events_progress" class="progress progress-sm justify-content-start align-items-center p-2"style="height: 100px;">
+                        <div id="charging_bar" class="progress-bar custom_progress bg-success"  style="height: 90%;" ></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  
+                  </div>
+                </div>
+              </div>
+            
+              
+            </div>
+            <!-- /.card-body -->
+            <div class="card-footer">
+              <button type="button" id="light_button" class="btn btn-warning">Start update</button>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+    
+      <!-- /.card -->
+    </section>
+    <!-- /.content -->
+  </div>
+
+{% endblock content %}
+
+<!-- Specific Page JS goes HERE  -->
+{% block javascripts %}
+<script src="/static/assets/plugins/chart.js/Chart.min.js"></script>
+
+  <!-- jQuery -->
+  <script src="/static/assets/plugins/jquery/jquery.min.js"></script>
+  <!-- Bootstrap 4 -->
+  <script src="/static/assets/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <!-- jsGrid -->
+  <script src="/static/assets/plugins/jsgrid/demos/db.js"></script>
+  <script src="/static/assets/plugins/jsgrid/jsgrid.min.js"></script>
+  <!-- AdminLTE App -->
+  <script src="/static/assets/js/adminlte.min.js"></script>
+  <!-- AdminLTE for demo purposes -->
+  <script src="/static/assets/js/demo.js"></script>
+  <!-- page script -->
+  <script type="module" src="{% static 'home/update.js'%}"></script>
+  <script src="/static/assets/plugins/toastr/toastr.min.js"></script>
+
+{% endblock javascripts %}

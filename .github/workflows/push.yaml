@@ -1,0 +1,47 @@
+name: docker-compose-actions-workflow
+on: 
+  push:
+    branches: [main]
+    pull_requests: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Install Docker using Docker's official script
+        run: |
+          curl -fsSL https://get.docker.com -o get-docker.sh
+          sudo sh get-docker.sh
+        continue-on-error: false
+      - name: Install Docker Compose
+        run: |
+            sudo curl -L "https://github.com/docker/compose/releases/download/v2.3.3/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+            sudo chmod +x /usr/local/bin/docker-compose
+            docker-compose --version
+        continue-on-error: false
+      - name: 'Create env file'
+        run: |
+          touch ./.env
+          cat > .env << EOF
+          SECRET_KEY=S3cr3t_Kksdß023i4o
+          ALLOWED_HOSTS=localhost
+          CSRF_TRUSTED_ORIGINS=http://localhost
+          POSTGRES_DB=iot_connect
+          POSTGRES_USER=postgres
+          POSTGRES_PASSWORD=password
+          DB_HOST=db
+          DB_PORT=5432
+          DEBUG=True
+          LOG_LEVEL=INFO
+          SLEEP_TIME=1
+          EOF
+          cat ./.env
+      - name: Build the stack
+        run: docker-compose up -d --build
+        
+      - name: create migrations
+        run: docker-compose exec web python manage.py makemigrations
+        
+      - name: Migrate database
+        run: docker-compose exec web python manage.py migrate
+        

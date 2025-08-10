@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html >
+<html lang="en" manifest="dite.appcache">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Cache-Control"  content="max-age=60" >
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="{% static 'admin/images/g888.png' %}" type="image/x-icon">
+ 
+  <!-- <meta manifest="{% static 'site.appcache' %}"></meta> -->
+
+
+  <link rel="stylesheet" href="{% static "assets/plugins/fontawesome-free/css/all.css" %}" id="f-css">
+  <title>
+   IoT connect - {% block title %}{% endblock %}
+  </title> 
+
+  {% block stylesheets %}{% endblock stylesheets %}
+   <!-- Bootstrap and adminLTE -->
+   <link rel="stylesheet" href="{% static "vendor/adminlte/css/adminlte.min.css" %}" id="adminlte-css">
+   <style>
+    a {
+      color:#ffc107;
+    }
+  </style>
+    
+</head>
+<body class="hold-transition  {% block body_class %}{% endblock body_class %}">
+<div class="wrapper">
+  {%csrf_token%}
+  <div id="preloader" class="preloader" style="overflow: hidden !important;">
+    <img id="preloader-img" src="{% static 'admin/images/g888.png' %}" style="margin: auto;" alt="Qualitex" height="60" width="60">
+  </div>
+    {% include 'includes/navigation.html' %}
+
+    {% include 'includes/sidebar.html' %}
+
+    {% block content %}{% endblock content %}
+
+    {% include 'includes/footer.html' %}
+
+    <!-- Control Sidebar -->
+    <aside class="control-sidebar control-sidebar-dark">
+        <!-- Control sidebar content goes here -->
+    </aside>
+    <!-- /.control-sidebar -->
+
+</div>
+<!-- ./wrapper -->
+
+<!-- Specific Page JS goes HERE  -->
+<script src="{% static "admin/js/vendor/jquery/jquery.js" %}"></script>
+<!-- Bootstrap 4 -->
+<script src="{% static "vendor/bootstrap/js/bootstrap.min.js" %}"></script>
+<!-- AdminLTE App -->
+<!-- <script src="{% static "vendor/adminlte/js/adminlte.min.js" %}"></script> --> 
+<!-- Django customisations -->
+<!-- <script src="{% static "jazzmin/js/main.js" %}"></script> -->
+  <script>
+  
+    setInterval(()=>{
+     document.getElementById('preloader').style.height = '0'
+   
+    
+     
+    },500)
+   </script>
+{% block javascripts %}
+{% endblock javascripts %}
+
+</body>
+</html>

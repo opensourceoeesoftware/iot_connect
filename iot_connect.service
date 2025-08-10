@@ -1,0 +1,9 @@
+Description=Iot connect software service #service name
+After=multi-user.target
+[Service]
+Type=simple
+Restart=always
+WorkingDirectory=/home/ubuntu/portfolio #might need to specifiy another path
+ExecStart=/usr/bin/docker compose up #same apply here depending on linux version
+[Install]
+WantedBy=multi-user.target
